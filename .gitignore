@@ -1,0 +1,26 @@
+.venv/
+__pycache__/
+.pytest_cache/
+*.py[cod]
+.env
+*.db
+*.db-shm
+*.db-wal
+.DS_Store
+.job_hunter_state/
+web/node_modules/
+web/dist/
+.claude/
+web/.claude/
+eval/.facts_cache.json
+backups/
+*.before-restore
+demo.db*
+.demo_state/
+*.tsbuildinfo
+eval/queue.log
+
+# Eval datasets: real job postings and scores judged against your own profile
+eval/*.json
+eval/runs/
+ROADMAP.md

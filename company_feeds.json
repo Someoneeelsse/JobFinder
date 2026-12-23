@@ -1,0 +1,62 @@
+{
+  "_help": "Company job feeds. See app/connectors/feeds.py for every option. Add a company: find the JSON request its jobs page makes (browser dev tools, Network tab, Fetch/XHR), describe it below, test with `python -m app.cli test-feed <name>`, then add the company with provider 'feed' and board id '<name>'.",
+
+  "allegro": {
+    "company": "Allegro",
+    "list": {
+      "url": "https://jobs.allegro.eu/wp-json/api/v1/offer?lang=en&page={page}",
+      "paging": {"type": "page", "start": 1, "max_pages": "max_pages"},
+      "items": "offers",
+      "total": "results_count"
+    },
+    "fields": {
+      "id": "id",
+      "title": "name",
+      "url": "url",
+      "apply_url": "url",
+      "location": "location",
+      "department": "team",
+      "employment_type": "contract",
+      "posted_at": "releaseDate"
+    },
+    "posted_at_format": "unix",
+    "location_suffix": {"default": "Poland", "rules": [{"field": "brand", "matches": "a\\.s\\.$", "value": "Czechia"}]},
+    "details": {"url": "https://careers.allegro.eu/job-invite/{id}?locale=en_US", "selector": "[itemprop=description]"}
+  },
+
+  "nordea": {
+    "company": "Nordea",
+    "list": {
+      "url": "https://www.nordea.com/en/api/jobs-list?items_per_page=100&page={page}",
+      "paging": {"type": "page", "start": 0},
+      "items": "results",
+      "total": "count"
+    },
+    "fields": {
+      "id": "nid",
+      "title": "title",
+      "url": "url",
+      "apply_url": "field_ad_url",
+      "location": "location_name",
+      "department": "category_name",
+      "posted_at": "created"
+    },
+    "posted_at_format": "%Y-%m-%d"
+  },
+
+  "atlassian": {
+    "company": "Atlassian",
+    "list": {"url": "https://www.atlassian.com/endpoint/careers/listings"},
+    "fields": {
+      "id": "id",
+      "title": "title",
+      "url": ["portalJobPost.portalUrl", "applyUrl"],
+      "apply_url": "applyUrl",
+      "location": "locations",
+      "department": "category",
+      "description": "={overview}{responsibilities}{qualifications}",
+      "posted_at": "portalJobPost.updatedDate"
+    },
+    "posted_at_format": "%Y-%m-%d %I:%M %p"
+  }
+}

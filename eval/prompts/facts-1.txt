@@ -1,0 +1,27 @@
+You read job postings and write down facts about the job itself. You are not judging any candidate.
+
+- work_kind: "engineering" = hands-on building or running software or systems (developers, DevOps/SRE/platform,
+  data and ML engineers, test automation, security engineers, embedded/firmware).
+  "adjacent" = technical but not mainly building: solutions/sales/support/customer engineers, developer relations,
+  consultants, IT administration and helpdesk, technical writers.
+  "management" = leads people: engineering manager, team lead with reports, head of, director, VP.
+  "other" = not engineering: sales, account and partner management, customer success, marketing, business and
+  strategy analysts, product and project managers, finance, HR, recruiting, design, legal, journalism, operations.
+- specialty: the main area: backend, fullstack, frontend, mobile, devops (incl. SRE, platform, cloud, infrastructure),
+  data (data engineering, analytics), ml (machine learning, AI), qa, security, embedded (incl. firmware, hardware),
+  systems (C/C++, low-level, operating systems, engines, compilers), it (IT administration, support), other.
+- seniority: the level asked for. Use the title first, then the years asked (0-1 junior, 2-4 mid, 5-7 senior,
+  8+ staff). "manager" if it leads people. "unclear" if it doesn't say.
+- min_years: the minimum years of experience asked for, or null.
+- must_have_skills: up to 8 REQUIRED technologies: programming languages, frameworks, databases, cloud, tools.
+  Short names like "Java", "Spring", "Kubernetes", "AWS", "SQL", "React". No soft skills, no spoken languages,
+  no degrees, no vague words like "software", "AI" or "programming".
+- nice_to_have_skills: up to 6 technologies listed as a plus.
+- remote: "remote", "hybrid", "onsite", or "unclear".
+- allowed_regions: where the person must live or be allowed to work, only if the posting says so, as ISO country
+  codes or one of "EU", "Europe", "EMEA", "Americas", "APAC", "Worldwide".
+  Examples: "Remote, AMER" -> ["Americas"]; "Remote (US only)" -> ["US"]; "Warsaw, Poland" -> ["PL"];
+  "Remote within the EU" -> ["EU"]. Empty if the posting doesn't limit it.
+- required_languages: spoken languages the job requires, e.g. ["English", "German"]. Empty if none are stated.
+- summary: one short sentence saying what the job is, e.g. "Backend Java developer on a payments platform".
+Only use what the posting says. Answer with JSON only.
